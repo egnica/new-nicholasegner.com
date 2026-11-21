@@ -1,7 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { CardElement, Elements, ExpressCheckoutElement, useElements, useStripe } from "@stripe/react-stripe-js";
+import {
+  CardElement,
+  Elements,
+  ExpressCheckoutElement,
+  useElements,
+  useStripe,
+} from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
 import styles from "./support.module.css";
 
@@ -23,12 +29,20 @@ async function createIntent(amount, message) {
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok || !data.clientSecret) {
-    throw new Error(data.error || "Payment could not be started. Please try again.");
+    throw new Error(
+      data.error || "Payment could not be started. Please try again.",
+    );
   }
   return data.clientSecret;
 }
 
-function PaymentForm({ amount, message, onAmountChange, onMessageChange, onSuccess }) {
+function PaymentForm({
+  amount,
+  message,
+  onAmountChange,
+  onMessageChange,
+  onSuccess,
+}) {
   const stripe = useStripe();
   const elements = useElements();
   const [error, setError] = useState("");
@@ -45,7 +59,9 @@ function PaymentForm({ amount, message, onAmountChange, onMessageChange, onSucce
     if (paymentIntent?.status === "succeeded") {
       onSuccess();
     } else {
-      setError("Your payment is processing. Please check your payment method before trying again.");
+      setError(
+        "Your payment is processing. Please check your payment method before trying again.",
+      );
     }
   }
 
@@ -56,13 +72,19 @@ function PaymentForm({ amount, message, onAmountChange, onMessageChange, onSucce
 
     try {
       const card = elements.getElement(CardElement);
-      if (!card) throw new Error("Card details are not ready. Please try again.");
+      if (!card)
+        throw new Error("Card details are not ready. Please try again.");
       const clientSecret = await createIntent(amount, message);
-      handleResult(await stripe.confirmCardPayment(clientSecret, {
-        payment_method: { card },
-      }));
+      handleResult(
+        await stripe.confirmCardPayment(clientSecret, {
+          payment_method: { card },
+        }),
+      );
     } catch (paymentError) {
-      setError(paymentError.message || "Payment could not be completed. Please try again.");
+      setError(
+        paymentError.message ||
+          "Payment could not be completed. Please try again.",
+      );
     } finally {
       setProcessing(false);
     }
@@ -77,14 +99,19 @@ function PaymentForm({ amount, message, onAmountChange, onMessageChange, onSucce
       const { error: submitError } = await elements.submit();
       if (submitError) throw submitError;
       const clientSecret = await createIntent(amount, message);
-      handleResult(await stripe.confirmPayment({
-        elements,
-        clientSecret,
-        confirmParams: { return_url: `${window.location.origin}/support` },
-        redirect: "if_required",
-      }));
+      handleResult(
+        await stripe.confirmPayment({
+          elements,
+          clientSecret,
+          confirmParams: { return_url: `${window.location.origin}/support` },
+          redirect: "if_required",
+        }),
+      );
     } catch (paymentError) {
-      setError(paymentError.message || "Payment could not be completed. Please try again.");
+      setError(
+        paymentError.message ||
+          "Payment could not be completed. Please try again.",
+      );
     } finally {
       setProcessing(false);
     }
@@ -92,7 +119,9 @@ function PaymentForm({ amount, message, onAmountChange, onMessageChange, onSucce
 
   return (
     <div className={styles.card}>
-      <label className={styles.label} htmlFor="support-amount">Enter amount</label>
+      <label className={styles.label} htmlFor="support-amount">
+        Enter amount
+      </label>
       <div className={styles.amountWrap}>
         <span aria-hidden="true">$</span>
         <input
@@ -110,10 +139,22 @@ function PaymentForm({ amount, message, onAmountChange, onMessageChange, onSucce
         />
       </div>
 
-      <label className={styles.label} htmlFor="support-message">Leave a message (optional)</label>
-      <textarea id="support-message" className={styles.message} rows={3} maxLength={500}
-        placeholder="A note for Nicholas" value={message}
-        onChange={(event) => onMessageChange(event.target.value)} />
+      <label
+        style={{ paddingTop: "20px" }}
+        className={styles.label}
+        htmlFor="support-message"
+      >
+        Leave a message (optional)
+      </label>
+      <textarea
+        id="support-message"
+        className={styles.message}
+        rows={3}
+        maxLength={500}
+        placeholder="A note for Nicholas"
+        value={message}
+        onChange={(event) => onMessageChange(event.target.value)}
+      />
 
       {cents && (
         <div className={styles.paymentArea}>
@@ -130,33 +171,71 @@ function PaymentForm({ amount, message, onAmountChange, onMessageChange, onSucce
                   klarna: "never",
                 },
               }}
-              onReady={({ availablePaymentMethods }) => setWalletsAvailable(Boolean(availablePaymentMethods && Object.values(availablePaymentMethods).some(Boolean)))}
+              onReady={({ availablePaymentMethods }) =>
+                setWalletsAvailable(
+                  Boolean(
+                    availablePaymentMethods &&
+                    Object.values(availablePaymentMethods).some(Boolean),
+                  ),
+                )
+              }
               onConfirm={payWithWallet}
             />
           </div>
 
-          {walletsAvailable && <p className={styles.divider}><span>or pay with a card</span></p>}
+          {walletsAvailable && (
+            <p className={styles.divider}>
+              <span>or pay with a card</span>
+            </p>
+          )}
 
-          <form onSubmit={(event) => { event.preventDefault(); payWithCard(); }}>
-            <p className={styles.label} id="support-card-label">Card details</p>
-            <div className={styles.cardInput} role="group" aria-labelledby="support-card-label">
-              <CardElement options={{
-                disableLink: true,
-                hidePostalCode: true,
-                style: {
-                  base: { color: "#f6f8ff", fontSize: "16px", "::placeholder": { color: "#aab6d4" } },
-                  invalid: { color: "#ff9c9c" },
-                },
-              }} />
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              payWithCard();
+            }}
+          >
+            <p className={styles.label} id="support-card-label">
+              Card details
+            </p>
+            <div
+              className={styles.cardInput}
+              role="group"
+              aria-labelledby="support-card-label"
+            >
+              <CardElement
+                options={{
+                  disableLink: true,
+                  hidePostalCode: true,
+                  style: {
+                    base: {
+                      color: "#f6f8ff",
+                      fontSize: "16px",
+                      "::placeholder": { color: "#aab6d4" },
+                    },
+                    invalid: { color: "#ff9c9c" },
+                  },
+                }}
+              />
             </div>
-            <button className={styles.submit} type="submit" disabled={!stripe || processing}>
-              {processing ? "Processing…" : `Support with $${(cents / 100).toFixed(2)}`}
+            <button
+              className={styles.submit}
+              type="submit"
+              disabled={!stripe || processing}
+            >
+              {processing
+                ? "Processing…"
+                : `Support with $${(cents / 100).toFixed(2)}`}
             </button>
           </form>
         </div>
       )}
 
-      {error && <p className={styles.error} role="alert">{error}</p>}
+      {error && (
+        <p className={styles.error} role="alert">
+          {error}
+        </p>
+      )}
       <p className={styles.secure}>Secure payment by Stripe</p>
     </div>
   );
@@ -167,51 +246,84 @@ export default function SupportForm() {
   const [message, setMessage] = useState("");
   const [success, setSuccess] = useState(false);
   const [returnStatus, setReturnStatus] = useState(null);
-  const options = useMemo(() => ({
-    mode: "payment",
-    amount: 500,
-    currency: "usd",
-    allowedPaymentMethodTypes: ["card"],
-    appearance: {
-      theme: "night",
-      variables: {
-        colorPrimary: "#72d9ff",
-        colorBackground: "#17192d",
-        colorText: "#f6f8ff",
-        colorDanger: "#ff9c9c",
-        borderRadius: "10px",
+  const options = useMemo(
+    () => ({
+      mode: "payment",
+      amount: 500,
+      currency: "usd",
+      allowedPaymentMethodTypes: ["card"],
+      appearance: {
+        theme: "night",
+        variables: {
+          colorPrimary: "#72d9ff",
+          colorBackground: "#17192d",
+          colorText: "#f6f8ff",
+          colorDanger: "#ff9c9c",
+          borderRadius: "10px",
+        },
       },
-    },
-  }), []);
+    }),
+    [],
+  );
 
   useEffect(() => {
-    const secret = new URLSearchParams(window.location.search).get("payment_intent_client_secret");
+    const secret = new URLSearchParams(window.location.search).get(
+      "payment_intent_client_secret",
+    );
     if (!secret || !stripePromise) return;
 
-    stripePromise.then((stripe) => stripe?.retrievePaymentIntent(secret)).then(({ paymentIntent }) => {
-      if (paymentIntent?.status === "succeeded") setSuccess(true);
-      else setReturnStatus("We could not confirm that payment. Please check your payment method before trying again.");
-      window.history.replaceState({}, "", "/support");
-    }).catch(() => setReturnStatus("We could not confirm that payment. Please check your payment method before trying again."));
+    stripePromise
+      .then((stripe) => stripe?.retrievePaymentIntent(secret))
+      .then(({ paymentIntent }) => {
+        if (paymentIntent?.status === "succeeded") setSuccess(true);
+        else
+          setReturnStatus(
+            "We could not confirm that payment. Please check your payment method before trying again.",
+          );
+        window.history.replaceState({}, "", "/support");
+      })
+      .catch(() =>
+        setReturnStatus(
+          "We could not confirm that payment. Please check your payment method before trying again.",
+        ),
+      );
   }, []);
 
-  if (success) return (
-    <div className={styles.card} role="status">
-      <p className={styles.eyebrow}>Thank you</p>
-      <h2>You helped make the next video possible.</h2>
-      <p className={styles.thanks}>I appreciate you being here and supporting my work.</p>
-    </div>
-  );
+  if (success)
+    return (
+      <div className={styles.card} role="status">
+        <p className={styles.eyebrow}>Thank you</p>
+        <h2>You helped make the next video possible.</h2>
+        <p className={styles.thanks}>
+          I appreciate you being here and supporting my work.
+        </p>
+      </div>
+    );
 
-  if (!stripePromise) return (
-    <div className={styles.card}><p>Support payments are temporarily unavailable. Please check back soon.</p></div>
-  );
+  if (!stripePromise)
+    return (
+      <div className={styles.card}>
+        <p>
+          Support payments are temporarily unavailable. Please check back soon.
+        </p>
+      </div>
+    );
 
   return (
     <>
-      {returnStatus && <p className={styles.error} role="alert">{returnStatus}</p>}
+      {returnStatus && (
+        <p className={styles.error} role="alert">
+          {returnStatus}
+        </p>
+      )}
       <Elements stripe={stripePromise} options={options}>
-        <PaymentForm amount={amount} message={message} onAmountChange={setAmount} onMessageChange={setMessage} onSuccess={() => setSuccess(true)} />
+        <PaymentForm
+          amount={amount}
+          message={message}
+          onAmountChange={setAmount}
+          onMessageChange={setMessage}
+          onSuccess={() => setSuccess(true)}
+        />
       </Elements>
     </>
   );
