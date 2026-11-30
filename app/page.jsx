@@ -18,6 +18,12 @@ import {
   getTechnologies,
 } from "./lib/contentApi";
 
+export const metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
+
 function newestPost(posts) {
   return Object.values(posts)
     .filter((post) => post && post.live !== false && post.published !== false)
