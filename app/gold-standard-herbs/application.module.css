@@ -1,0 +1,65 @@
+.page {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 5vw, 3rem);
+  color: #f4f3ee;
+  line-height: 1.6;
+}
+
+.page header {
+  padding: 2rem 0;
+}
+
+.page h1, .page h2 {
+  line-height: 1.15;
+}
+
+.page h1 {
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  margin: 0.4rem 0 1rem;
+}
+
+.page h1 span {
+  display: block;
+  font-size: 0.65em;
+  color: #dfc791;
+}
+
+.page section {
+  border-top: 1px solid #464650;
+  padding: 1.5rem 0 2rem;
+  scroll-margin-top: 1rem;
+}
+
+.page a {
+  color: #ead49e;
+  text-underline-offset: 0.22em;
+}
+
+.links, .cues, .speed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.25rem;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: black;
+}
+
+.speed, .cues {
+  margin-top: 0.75rem;
+}
+
+.cues {
+  min-height: 3.25rem;
+}
+
+.cues a {
+  border: 1px solid currentColor;
+  border-radius: 0.4rem;
+  padding: 0.35rem 0.75rem;
+}
