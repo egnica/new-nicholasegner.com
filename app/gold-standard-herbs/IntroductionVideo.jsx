@@ -9,7 +9,19 @@ export default function IntroductionVideo() {
   const [currentTime, setCurrentTime] = useState(0);
   const [speed, setSpeed] = useState(1);
   const { videoUrl, posterUrl, cues } = videoContent;
-  if (!videoUrl) return <p>Introduction video in production.</p>;
+  if (!videoUrl) {
+    return (
+      <div className={styles.videoPlaceholder} aria-label="Introduction video placeholder">
+        {/* Existing application photo, shown until the introduction is uploaded. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className={styles["video-photo"]} src={posterUrl || "https://nciholasegner.s3.us-east-2.amazonaws.com/website_content/dogs-and-me.webp"} alt="Nicholas with Marty and Woody" onError={(event) => { event.currentTarget.hidden = true; }} />
+        <div className={styles["video-copy"]}>
+          <h2>Getting to know me</h2>
+          <p>Introduction video in production</p>
+        </div>
+      </div>
+    );
+  }
 
   const visibleCues = cues.filter(
     ({ startTime, endTime }) => currentTime >= startTime && currentTime <= endTime,
@@ -61,3 +73,4 @@ export default function IntroductionVideo() {
     </>
   );
 }
+
