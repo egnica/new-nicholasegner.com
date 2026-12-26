@@ -148,3 +148,18 @@
 @media(prefers-reduced-motion:reduce){
   .assignmentNavInner a,.relatedImage img{transition:none}
 }
+
+/* Homepage link in the top header (separate from the assignment navigation). */
+.mast .brand{flex-shrink:0}
+.mastAside{display:flex;align-items:center;justify-content:flex-end;gap:20px;min-width:0}
+.mastAside .mastLabel{text-align:right}
+.homeLogo{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:44px;min-width:52px;transition:opacity .15s ease}
+.homeLogo img{display:block;width:52px;height:auto}
+.homeLogo:hover{opacity:.72}
+@media(max-width:760px){
+  .mast{gap:12px}
+  .mastAside{gap:10px}
+  .mastAside .mastLabel{line-height:1.3}
+  .homeLogo{min-width:44px}
+  .homeLogo img{width:44px}
+}
