@@ -1,4 +1,5 @@
 import IntroductionVideo from "./IntroductionVideo";
+import AssignmentNav from "./AssignmentNav";
 import { videoContent } from "./videoContent";
 import styles from "./application.module.css";
 
@@ -8,23 +9,71 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
+const relatedWork = [
+  {
+    "href": "/blog/building-my-own-social-media-hub",
+    "image": "https://latestartbucket.s3.us-east-2.amazonaws.com/mobile-phone/hub-hero-1791234815856-c645ebef.webp",
+    "title": "Building My Own Social Media Hub",
+    "description": "Bringing content planning, scheduling and publishing together in one place.",
+    "cta": "Read More"
+  },
+  {
+    "href": "/blog/video-seo-trifecta",
+    "image": "https://nciholasegner.s3.us-east-2.amazonaws.com/images/video_seo_thumbnail.png",
+    "title": "The Video SEO Trifecta",
+    "description": "How video, website content and SEO work together to increase visibility.",
+    "cta": "Read More"
+  },
+  {
+    "href": "/projects/youtube-video-production",
+    "image": "https://nciholasegner.s3.us-east-2.amazonaws.com/blog/who_his_dad_thumb.webp",
+    "title": "From an Idea to 70,000+ YouTube Views",
+    "description": "A look at my approach to storytelling, video production and audience growth.",
+    "cta": "View Project"
+  }
+];
+
 export default function GoldStandardHerbsPage() {
   return (
     <main className={styles.page}>
 
-<div className={styles.shell}><header className={styles.mast}><a className={styles.brand} href="#video">Nicholas Egner</a><nav aria-label="Application materials"><a href="#video">Introduction</a><a href="#blog">Blog post</a><a href="#social">Social post</a><a href="#approach">The bigger idea</a></nav>
-</header>
-<section className={styles.hero} id="video"><div className={styles["hero-heading"]}><div><p className={styles.eyebrow}>Marketing Coordinator Application · Gold Standard Herbs</p>
-<h1>Hello, Steve and Heather.</h1>
+<div className={styles.shell} id="top">
+  <header className={styles.mast}>
+    <a className={styles.brand} href="#top">Nicholas Egner</a>
+    <span className={styles.mastLabel}>Prepared for Gold Standard Herbs</span>
+  </header>
+  <section className={styles.hero} aria-labelledby="welcome-heading">
+    <div className={styles.heroGrid}>
+      <div className={styles.heroText}>
+        <p className={styles.eyebrow}>Marketing Coordinator Application</p>
+        <h1 id="welcome-heading">Hello, Steve and Heather.</h1>
+        <p className={styles.heroIntro}>A little about me, the work I do, and one idea I’d love to explore with Gold Standard Herbs.</p>
+        <div className={styles["hero-foot"]}>
+          <span>Nicholas Egner · Minneapolis, Minnesota</span>
+          <a href="/gold-standard-herbs/email">View my original email →</a>
+        </div>
+      </div>
+      <figure className={styles.heroPhoto}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="https://nciholasegner.s3.us-east-2.amazonaws.com/website_content/dogs-and-me.webp" alt="Nicholas with Marty and Woody" fetchPriority="high" />
+      </figure>
+    </div>
+  </section>
 </div>
-<p>A little about me, the work I do, and one idea I’d love to explore with Gold Standard Herbs.</p>
-</div>
-<IntroductionVideo /><div className={styles["hero-foot"]}><span>Nicholas Egner · Minneapolis, Minnesota</span><a href="/gold-standard-herbs/email">View my original email →</a></div>
+<AssignmentNav />
+<section className={styles.section} id="video" aria-labelledby="video-heading">
+  <div className={styles.shell}>
+    <div className={styles["section-head"]}>
+      <p className={styles.eyebrow}>Assignment 01</p>
+      <h2 id="video-heading">Personal Introduction &amp; Marketing Project</h2>
+      <p>A video introducing myself, my professional background, and a marketing project I’m proud of, including my role, the goal and the outcome.</p>
+    </div>
+    <IntroductionVideo />
+  </div>
 </section>
-</div>
-<section className={styles.section} id="blog"><div className={styles.shell}><div className={styles["section-head"]}><p className={styles.eyebrow}>Writing sample</p>
-<h2>Behind the Bowl</h2>
-<p>A proposed series built around the experiences of real Gold Standard Herbs customers.</p>
+<section className={styles.section} id="blog" aria-labelledby="blog-heading"><div className={styles.shell}><div className={styles["section-head"]}><p className={styles.eyebrow}>Assignment 02</p>
+<h2 id="blog-heading">300-Word Product Blog Post</h2>
+<p>A customer-centered article featuring Original Adoptrex, followed by the creative approach and long-term organic search strategy behind it.</p>
 </div>
 <article className={styles.article}><div className={styles.narrow}><div className={styles.series}><strong>Behind the Bowl</strong><em>Real Dogs, Real Stories</em></div>
 <h2>Life After Pancreatitis in Dogs: One Owner’s Story</h2>
@@ -63,8 +112,9 @@ export default function GoldStandardHerbsPage() {
 </div>
 </div>
 </section>
-<section className={styles["section"] + " " + styles["social-section"]} id="social"><div className={styles.shell}><div className={styles["section-head"]}><p className={styles.eyebrow}>Social media sample</p>
-<h2>Nobody knows your dog<br />quite like you do.</h2>
+<section className={styles["section"] + " " + styles["social-section"]} id="social-post" aria-labelledby="social-heading"><span id="social" className={styles.legacyAnchor} aria-hidden="true" /><div className={styles.shell}><div className={styles["section-head"]}><p className={styles.eyebrow}>Assignment 03</p>
+<h2 id="social-heading">Value-Forward Social Media Post</h2>
+<p>A health and wellness post designed to provide value, encourage engagement and start a conversation among dog owners.</p>
 </div>
 <div className={styles["social-grid"]}>{videoContent.socialVideoUrl ? (
   <video className={styles.socialVideo} src={videoContent.socialVideoUrl} poster={videoContent.socialPosterUrl || undefined} controls playsInline preload="metadata" aria-label="Behind the Bowl social media video" />
@@ -74,7 +124,7 @@ export default function GoldStandardHerbsPage() {
 <p>Social video in production</p>
 </div>
 </div>
-)}<div><h3>Start a conversation.</h3>
+)}<div><h3>Nobody knows your dog quite like you do.</h3>
 <p>This short vertical video invites dog owners to share what they notice about their dogs, instead of asking them to buy a product.</p>
 <div className={styles["caption-box"]}><p className={styles.eyebrow}>Post caption</p>
 <p><strong>Nobody knows your dog quite like you do.</strong></p>
@@ -86,8 +136,8 @@ export default function GoldStandardHerbsPage() {
 </div>
 </div>
 </section>
-<section className={styles["section"] + " " + styles["closing"]} id="approach"><div className={styles.shell}><div className={styles["closing-grid"]}><div><p className={styles.eyebrow}>What I would actually like to do</p>
-<h2>One interview.<br />Multiple pieces of content.</h2>
+<section className={styles["section"] + " " + styles["closing"]} id="approach"><div className={styles.shell}><div className={styles["closing-grid"]}><div><p className={styles.eyebrow}>Beyond the Assignments</p>
+<h2>One Interview. Multiple Opportunities.</h2>
 <p>I would love to interview a Gold Standard Herbs customer or influencer, meet their dog, and let them tell their story in their own words.</p>
 <p>From that conversation, we can create a customer spotlight blog post, a full customer-story video, a feature in the newsletter, and short social media clips. Each piece serves a different purpose while bringing the story together.</p>
 </div>
@@ -96,7 +146,41 @@ export default function GoldStandardHerbsPage() {
 <p className={styles["closing-message"]}>This is just one idea I’d love to explore with you. I’m excited to learn more about your customers, your goals, and the direction you and your coach have in mind.</p>
 </div>
 </section>
-<div className={styles.shell}><footer className={styles.footer}><span>Nicholas Egner · Minneapolis, Minnesota</span><a href="mailto:nick@nicholasegner.com">nick@nicholasegner.com</a></footer>
+<section className={styles.contactSection} aria-labelledby="contact-heading">
+  <div className={styles.narrow}>
+    <h2 id="contact-heading">I’d love to keep the conversation going.</h2>
+    <p>Thank you, Steve and Heather, for taking the time to get to know me.</p>
+    <p className={styles.signature}>Nicholas Egner</p>
+    <a className={styles.contactButton} href="mailto:nick@nicholasegner.com">Contact Me</a>
+    <a className={styles.contactEmail} href="mailto:nick@nicholasegner.com">nick@nicholasegner.com</a>
+  </div>
+</section>
+<section className={styles.relatedSection} aria-labelledby="related-heading">
+  <div className={styles.shell}>
+    <div className={styles["section-head"]}>
+      <h2 id="related-heading">More of My Work</h2>
+      <p>A few things I’ve been working on.</p>
+    </div>
+    <div className={styles.relatedGrid}>
+      {relatedWork.map((item) => (
+        <article className={styles.relatedArticle} key={item.href}>
+          <a className={styles.relatedImage} href={item.href}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={item.image} alt={item.title} loading="lazy" />
+          </a>
+          <h3><a href={item.href}>{item.title}</a></h3>
+          <p>{item.description}</p>
+          <a className={styles.relatedLink} href={item.href}>{item.cta} →</a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+<div className={styles.shell}>
+  <footer className={styles.footer}>
+    <span>Nicholas Egner · Minneapolis, Minnesota</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
 </div>
     </main>
   );
