@@ -40,7 +40,13 @@ export default function GoldStandardHerbsPage() {
 <div className={styles.shell} id="top">
   <header className={styles.mast}>
     <a className={styles.brand} href="#top">Nicholas Egner</a>
-    <span className={styles.mastLabel}>Prepared for Gold Standard Herbs</span>
+    <div className={styles.mastAside}>
+      <span className={styles.mastLabel}>Prepared for Gold Standard Herbs</span>
+      <a className={styles.homeLogo} href="/" aria-label="Visit Nicholas Egner’s main website">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/gold-standard-herbs/ne-logo-green.svg" alt="NE" width="52" height="32" />
+      </a>
+    </div>
   </header>
   <section className={styles.hero} aria-labelledby="welcome-heading">
     <div className={styles.heroGrid}>
