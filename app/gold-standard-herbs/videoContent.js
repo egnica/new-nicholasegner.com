@@ -3,6 +3,10 @@ export const videoContent = {
   videoUrl: "",
   posterUrl: "",
 
+  // Vertical social video and optional cover image.
+  socialVideoUrl: "",
+  socialPosterUrl: "",
+
   // Draft cue windows in seconds. Match to the spoken lines after editing.
   cues: [
     {
@@ -28,3 +32,4 @@ export const videoContent = {
     },
   ],
 };
+
