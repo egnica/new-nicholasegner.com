@@ -12,11 +12,12 @@ export default function IntroductionVideo() {
   if (!videoUrl) {
     return (
       <div className={styles.videoPlaceholder} aria-label="Introduction video placeholder">
-        {/* Existing application photo, shown until the introduction is uploaded. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className={styles["video-photo"]} src={posterUrl || "https://nciholasegner.s3.us-east-2.amazonaws.com/website_content/dogs-and-me.webp"} alt="Nicholas with Marty and Woody" onError={(event) => { event.currentTarget.hidden = true; }} />
+        {posterUrl && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className={styles["video-photo"]} src={posterUrl} alt="" onError={(event) => { event.currentTarget.hidden = true; }} />
+        )}
         <div className={styles["video-copy"]}>
-          <h2>Getting to know me</h2>
+          <h3>Getting to know me</h3>
           <p>Introduction video in production</p>
         </div>
       </div>
